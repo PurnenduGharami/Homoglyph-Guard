@@ -1,0 +1,40 @@
+export interface ExtensionIconSpec {
+  path: string;
+  size: 16 | 48 | 128;
+  base64: string;
+  bytes: Uint8Array;
+}
+
+function decodeBase64(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+const ICON_DATA: Array<{ path: string; size: 16 | 48 | 128; base64: string }> = [
+  {
+    path: 'icons/icon16.png',
+    size: 16,
+    base64: 'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA9ElEQVR42mNgoBbgF9cq4BfXaiASF6BrtpCQ0Ppfq6r7v0sNPwapAakF6UE2wCFUQef/TA29/9pS2v81cGCQHEgNSC1ID4oBkQo6/yMhEnAclZALxshiSOoIG/Dw0RMwposBNqEkGAANAxtkA1ikJbQOT1bX/S+EpHjL9j1gDOOD5EBqQGpBetCjUsFMRvt9uYouXIO4nCEYw/ggOZAakFpciSkgBuHE/4ePngJjEBskFgMRDyCUIptBicVWVhsejSA2SAwkR1SyFpHQWg1Kdc6y2mAMYoPESMkXLMISWutBtoIwiI0RaMQYwi+uNRmKWRhoBQCLhN8hxvrm8wAAAABJRU5ErkJggg==',
+  },
+  {
+    path: 'icons/icon48.png',
+    size: 48,
+    base64: 'iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACg0lEQVR42u1ZvWobQRDeNzh3R+w4EQ4WyunHKgxuXASCq6SQ07mymhRpgtKFgGtDUrhKWoMhkMp6gBRXuhTYgZTCxr0Sv8CG79Akk9FKdyvdrU+wAwPLcLsz3+7M7M6cUp48eTJSEEYrQRj1gjCK75lhw8o8xg+CMNIl4YEViDFqXTLu2QCI+eSDSkOf11v6amvLCUMXdAoA8VwAXm80nBkuGboXBnDR+rcgxkebTf1svV4IY22pb2EAtNj3RkuvPSje16EDukhvbgBePm44C1joyh2Ai93np5A7AFsjdp+/0sefPieMse38ewXQ3N7Tv37faSKMIVsaANh1SZB5AB6AB+ABeABLA6AvX6O11bozANBleI32bQBUgjAa8Xrg7GnLGQDoEvUAbKnY1sUdWvBLrZks+O5JM5MBb95+mAAAWZa50AFd0MnknXk7E6f0OiRX2n5Yz3wK1ze3CWfdfaxNrsNev6eLtlaGWAgVU5GFDS9koGssH1q3VAwg2inHmwtPcdN2Xk2u3owAm8ov9g8TTvtuSqLoqTyJUiuPB3bU//Gj6o6+/PHzbwBjDJnpW3JN4fd9lTfxeODBZrof3h8dT2QhyEz53pAcFvf7lHgYUbOLmlAyqLPcA5hDzTLWxBrl5vczQHTJiI9Vc1BnKSkpaLEGk3ddda5PZFALQ5JC/uu3fsKyqCfgImhPXLffY+kKEoSJyXjherFyTbwFzzPTLBBkvMg4g8KC1ubRhywyCwQ3nmUc+0dakZmJg4B/I02CKU4MxrdVGUiCMP1LgKyUxpue3/Bv2nU6DXFXdFQZiZ8EXXbiT0v5dj4NxFIZL7LTQPxlrKhlo/Gzo6s8eSov/QHlJpq67QLZ9gAAAABJRU5ErkJggg==',
+  },
+  {
+    path: 'icons/icon128.png',
+    size: 128,
+    base64: 'iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAGW0lEQVR42u2dPYskVRSG6x/0ZI3fg+Ky9nzsBAsmBgNipEGvmSbbiYGBMmYiLJgtaNCRG5g0LAhGdiIYKEwgsmDSoIJhs2I+6h8oeZcZ2F3qnHvP7Vt1P+p94UDT073bdc9T955zbtWppqEoiqIoiqIoiqIoiqIoiqIomybT2f5kOptPprPPaVENY7qfs+NPJ9PZ+WQ6a2m9Gsb4NDfnL+mYwW2Zi/NXdEYyW6V2/hmdkNzOUjl/bzKdXdAByQ0+2EsBwIKDn40tUgCw5sBnY+sUAGwtP/K9/cP23vWj9sHxjfb3G7Quw9hgjDBWRgC2KQDw+nE3nz9ovzs4poONhjHD2PmOc5YA4AB4xu82I/hCkB0A15+l82NBgLEsDoD7r3Haj2UYy6IAwLRFx8U111KQFQB3Xj3yPrAvrh2177x02D73zHjSNhwrjhnH7jtOGNNiAPCZ/vEZn7WtdsMY+I5XMQD8eHjsPOtZvHnSXLMBxrQYALQDQaGDDu82jI02dsUDgJRmTGt9SGygpc7FA+AKZGh6AF08AJbS5lhNS6GLB4AO9jMCQAAIAAEgAL3ai9deb9++dfuR4TUBGAkAd7/8qn3419/t08J7+BsBqBQAnOW//fFn6xI+k3pGIAA92Pc//NT6Cp8lABUB8Mab77ZW4TsEoBIA7n193wwAvkMAKgHg519+NQOA7xAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAjAEAsVO41OSAAIQDgDHVOoanAEDsFo4OWF0H8cHLhwTAYRijrrHDmGbVLbxxdAzv6ndjaX06RgCk1rqOvkrrJpW0h0ag301XtzA0QSYA3dbVVBtjqPRVSvOwiKcgOJUO6PSFgyx6BVnuC0x1f6DUGwhjqHwvj6eHaU8N++SVoAOLah9+/JkZAHxnqN8nnSgYu+yfGvbYUrCxTG1DtozD7d7//Puft/Px2aFuEZdawzmWyk3yqb8DghNr6/ghm0a+v/jIGwB8NmVzSI8W8SdNjtIeI4fHoKRODeFYbSbA34Z0vpTyOR4Zc9bkLO3xsTmkhpjasb5/8+36UaQPw2u8N2RnkMCU77zJXaGp4djaxReZ8hkgmFs7YY6pg7jUGdwxE86bkqSlhoFrXxUWGAstmxKlpYZdD0lIVSpOve47HgaxaUrVZWp4Yc1/a4wHpHXfUQ+5yDbli7FrKFXAaowHpHXfURFdNDUIz7m3loprigekdd9R6l01tchVKpYeldJHPIBc/9M7d5/YIcRrvNdHHUDKehz5/qaYlC9WPNBVH3DkxUENI12VwJgNIgOPq/x1PyQekM4Un6dmxnB+HxBIj4NzzGyLpmZp8YC0Vsa4fqCrQ7gkfLav/X1HbLNqapcrHpCi5V2CQstOYIwdQQlkR3ZT37ofGg9I+XJoUDhkr2Cp2OOob9S77ofsF0jXD4ReRDLUNYFScctjf3/ejFHafoFUJAqpFA4BgDRzeRR7ls2YpV0/IG0aWSuFeBSMVdbHx0ixi2OT57wZuy6Dwq11YC2ZwdHNt8wA4Du7RvwOULejCfp2uZ5QuqjUmhlYAkFLAChF/B73P5zQ855FIqmi5nHLlDkWsKz90i1wHhXMBT1uDAql9MqaHmJt76oI4j3Lur/D71nS04FBoZQZWCHApg8KPXA4DK8tG0GS8z0ifgZ9uwaF0prrkWtHMalG4RGTMOiLUSnUou6+rybScn1HVnLBoC9ipVBLD/uCQHO+R11iTo9Gzgy07dbYEGjO99iuZsTf1/ax5phYEOz4f6zowTgQrEMdtMtlZfjuDs5f03NxM4NNCASh28haqufh/A0j/oHTQ2kr9goCS8UQn9X+LYfzme6lSg+1s9b3VnRpB9JzNmG6lzsEuBy76wzGe9Ll6XR+YemhFhNcOfPxqh1ea9B4ZhRM90qC4GrXTtplpPNHAgGdXzkEWtlYM8/Lzuj8TCA4czlLugk14KbNMpo1sWTcfT2BFuzhb54NLFniLXUmkNI9KT3kmV9hTHA1G2AnD2ZoW8s1vyYIjEbnjxgCOr9QCNSysYexvFsJBJsA52/o/Hog2NMuKum6mINbuiNNE5nmjXdJ4JQ/wixhe2mM8imKoiiKoiiKoiiKoqi69T/Zh9zsSxRSSgAAAABJRU5ErkJggg==',
+  }
+];
+
+export const EXTENSION_ICONS: ExtensionIconSpec[] = ICON_DATA.map((icon) => ({
+  ...icon,
+  bytes: decodeBase64(icon.base64),
+}));
+
+export const TOTAL_ICON_BYTES = EXTENSION_ICONS.reduce((sum, icon) => sum + icon.bytes.byteLength, 0);

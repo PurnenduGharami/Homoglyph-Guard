@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hg-mark {
+  background-color: #ffebee;
+  color: #b71c1c;
+  border-bottom: 2px dashed #d32f2f;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.hg-punycode-link {
+  outline: 2px dashed #d32f2f;
+  outline-offset: 1px;
+  background-color: #ffebee;
+  color: #b71c1c;
+  border-radius: 2px;
+  padding: 0 3px;
+}
